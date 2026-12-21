@@ -1,4 +1,4 @@
-"""Minimal Production-Safe MCP Server — Arabic Agentic AI Playbook (Episode 4).
+"""Minimal Production-Safe MCP Server (Python FastMCP + SQLite).
 
 Demonstrates clean Model Context Protocol (MCP) tool design in Python:
 - Scoped read-only lookup (explicit column allowlist — NEVER raw `SELECT *` PII leaks)
@@ -6,7 +6,7 @@ Demonstrates clean Model Context Protocol (MCP) tool design in Python:
 - Out-of-band `PENDING_APPROVAL` escalation for high-value orders (> $100)
 - Atomic SQLite transaction + idempotency key + request-fingerprint validation
 
-Author: Abdelrahman Diaa (Diaa Shousha / @DiaaShousha)
+Author: Abdelrahman Diaa (@DiaaShousha)
 License: Apache-2.0
 """
 

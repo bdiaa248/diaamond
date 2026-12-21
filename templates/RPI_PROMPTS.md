@@ -1,84 +1,76 @@
-# 🧠 RPI_PROMPTS.md — برومبتات منهجية `Research → Plan → Implement`
+# RPI_PROMPTS.md — Research -> Plan -> Implement Prompts
 
-> **المشكلة التي نعالجها (`Context Rot`):** كلما طالت المحادثة مع الـ AI واختلط فيها الاستكشاف بالتعديل بالأخطاء القديمة، يبدأ الموديل في النسيان والهلوسة وتدمير كود كان يعمل.
->
-> **الحل الهندسي (`RPI`):** افصل العمل إلى **3 جلسات نظيفة ومستقلة** — كل مرحلة تُنتج ملف Markdown مضغوطًا ومنقّى يُسلَّم للمرحلة التالية، فتبقى نافذة السياق (Context Window) حادة بنسبة 100%.
->
-> *جزء من [`arabic-agentic-ai-playbook`](https://github.com/bdiaa248/arabic-agentic-ai-playbook) — عبدالرحمن ضياء (`@DiaaShousha`)*
+Long, mixed coding chats degrade model accuracy as stale tool outputs, failed attempts, and unrelated files accumulate ("Context Rot"). Split non-trivial work into three isolated phases, passing only a compact Markdown artifact between sessions.
 
 ---
 
-## 🔍 المرحلة 1: `Research` (فهم الكود الحالي بدون لمس أي ملف)
+## Phase 1: Research (Read-Only)
 
-**متى تستخدمها؟** في بداية أي ميزة أو تصليح Bug في مشروع قائم.  
-**القاعدة:** ممنوع تمامًا تعديل أي كود في هذه المرحلة.
+Run this first on any existing codebase. Do not allow edits during exploration.
 
 ```text
-You are a Staff Software Engineer performing a read-only codebase research pass.
-STRICT RULE: Do NOT modify any files or write implementation code yet.
+You are a Staff Software Engineer conducting a strictly read-only research pass.
+RULE: Do NOT edit files or write implementation code yet.
 
-Goal: Understand everything relevant to implementing [اسم الميزة أو العطل] defined in `SPEC.md`.
+Goal: Investigate everything required to implement [feature or bug fix] as specified in `SPEC.md`.
 
 Tasks:
-1. Locate all files, functions, schemas, routes, and tests touched by this domain.
-2. Trace the exact current data flow from entry point to database/output (cite exact file paths and line numbers).
-3. Identify existing patterns, naming conventions, auth helpers, and error-handling conventions we MUST follow.
-4. Surface hidden risks: race conditions, missing auth checks, N+1 queries, hardcoded limits, or breaking API changes.
+1. Identify all files, schemas, routes, MCP tools, and tests affected by this change.
+2. Trace the current end-to-end data flow with exact file paths and line numbers.
+3. Document existing auth helpers, transaction patterns, error conventions, and test commands.
+4. Surface hidden risks: race conditions, missing auth checks, unindexed queries, PII leaks, or breaking contracts.
 
-Output: Write a concise, factual report to `docs/work/RESEARCH.md` (max 150 lines) with exact file paths, symbol names, and open architectural questions.
+Output: Write a concise factual report to `docs/work/RESEARCH.md` (max 150 lines) and list any unresolved questions.
 ```
 
-> **بوابة المراجعة البشرية #1:** اقرأ `RESEARCH.md` بنفسك (دقيقتين). لو الـ AI فهم ملفًا غلط، صحّحه الآن قبل التخطيط — تصحيح جملة في `RESEARCH.md` أوفر 100 مرة من تصحيح 400 سطر كود!
+**Human Checkpoint 1:** Read `docs/work/RESEARCH.md`. Correcting a wrong assumption here takes 60 seconds and prevents hundreds of lines of misguided code.
 
 ---
 
-## 📐 المرحلة 2: `Plan` (تصميم معماري صريح ومقارنة 3 طرق)
+## Phase 2: Plan (Fresh Session)
 
-**متى تستخدمها؟** في **محادثة جديدة نظيفة (Fresh Chat)** تُغذّى فقط بـ `SPEC.md` + `docs/work/RESEARCH.md` + `AGENTS.md`.
+Start a clean session with only `AGENTS.md`, `SPEC.md`, and `docs/work/RESEARCH.md`.
 
 ```text
 You are a Principal Software Architect designing an implementation plan.
-STRICT RULE: Do NOT edit application source code yet.
+RULE: Do NOT modify application source files yet.
 
-Context inputs: `AGENTS.md`, `SPEC.md`, and `docs/work/RESEARCH.md`.
+Inputs: `AGENTS.md`, `SPEC.md`, and `docs/work/RESEARCH.md`.
 
 Tasks:
-1. Exploration Mode: Propose 3 distinct architectural approaches to implement this feature (e.g., Simple, Balanced Production, Heavy Scale). Compare them briefly across complexity, security, latency, and maintainability, then recommend ONE best fit for our current scale.
-2. Once I confirm the approach (or using the clearly dominant option if unambiguous), write a step-by-step `docs/work/PLAN.md` containing:
-   - Exact files to create/modify and exact function signatures/types.
-   - Deterministic security/validation/idempotency rules (NO reliance on LLM prompt alone).
-   - Exact automated tests to write (happy path + security/negative + edge cases).
-   - Verification commands (`typecheck`, `lint`, `unittest`/`pytest`) that must pass with 0 errors.
+1. Propose 3 distinct architectural approaches (Minimal, Balanced Production, High-Scale). Compare security, complexity, latency, and maintainability, then recommend ONE option.
+2. Write an actionable `docs/work/PLAN.md` specifying:
+   - Exact files to create or modify and exact function/schema signatures.
+   - Deterministic backend validation, authorization, idempotency, and error handling rules.
+   - Automated tests to add (happy path, unauthenticated/IDOR negative tests, idempotency, edge cases).
+   - Exact verification commands (`typecheck`, `lint`, `test`) that must pass with exit code 0.
 
-Wait for my explicit approval before writing any code.
+Stop and wait for my explicit approval before coding.
 ```
 
-> **بوابة المراجعة البشرية #2:** تأكد إنك **فاهم الخطة بالكامل** وموافق على القرار المعماري (قاعدة Senior #2: *الـ AI يعرض الخيارات وأنت اللي بتختار*).
+**Human Checkpoint 2:** Verify the architectural decision and confirm every security and business invariant is in code, not in a prompt.
 
 ---
 
-## 🛠️ المرحلة 3: `Implement & Verify` (تنفيذ جراحي مضبوط بالاختبارات)
+## Phase 3: Implement and Verify (Fresh Session)
 
-**متى تستخدمها؟** في **محادثة جديدة نظيفة (Fresh Chat)** تُغذّى فقط بـ `AGENTS.md` + `SPEC.md` + `docs/work/PLAN.md`.
+Start a clean session with only `AGENTS.md`, `SPEC.md`, and the approved `docs/work/PLAN.md`.
 
 ```text
 You are a Senior Engineer executing the approved `docs/work/PLAN.md`.
 
 Rules:
-1. Follow `AGENTS.md` and `docs/work/PLAN.md` strictly. Do NOT invent out-of-scope refactors or silently skip edge cases.
-2. Zero placeholders (`TODO`, `pass`, `...`), zero `any` / `@ts-ignore`, zero silent `except Exception: pass`.
-3. Implement in small atomic steps: write the core module, write the unit + negative security tests, then run all verification commands.
-4. If any test or typecheck fails, find the root cause (never apply band-aid suppression) and fix it before continuing.
-5. At the end, report:
-   - Files changed (with brief summary of each).
-   - Exact command outputs for typecheck + tests (pass/fail counts).
-   - Any remaining edge cases or follow-ups for my manual code review.
+1. Implement strictly within `docs/work/PLAN.md` and `AGENTS.md`. Avoid out-of-scope refactors.
+2. Zero placeholders (`TODO`, `pass`, `...`), zero `any` / `@ts-ignore`, zero silent `except: pass`.
+3. Write the implementation and all planned unit + negative security tests in atomic steps.
+4. Run all verification commands. Fix root causes on any failure before continuing.
+5. Report: files changed, exact verification command outputs, and any edge cases requiring manual review.
 ```
 
 ---
 
-## 🧹 قاعدة إنعاش السياق (Anti-Context-Rot Checklist)
+## Context Hygiene Rules
 
-- [ ] **قاعدة الـ 40%:** إذا تجاوزت المحادثة 40–50% من نافذة السياق أو تكررت أخطاء الـ AI مرتين، **أوقف المحادثة فورًا**، لخّص الحالة في `PLAN.md`، وافتح محادثة جديدة نظيفة.
-- [ ] **لا تخلط المهام:** ميزة واحدة = دورة RPI واحدة.
-- [ ] **لا تضغط `Accept All` أعمى:** اقرأ الـ `git diff` سطرًا بسطر؛ أي سطر في الـ **Security أو الـ Core Logic** لا تستطيع شرحه بصوتك = ممنوع اعتماده!
+- **40% Reset Rule:** If a session exceeds ~40-50% context utilization or repeats the same mistake twice, checkpoint state into `docs/work/PLAN.md` and resume in a fresh session.
+- **One Task per Cycle:** Keep each RPI pass scoped to one vertical slice or bug.
+- **No Blind Accepts:** Review `git diff` line by line; never merge security or core-logic code you cannot explain.

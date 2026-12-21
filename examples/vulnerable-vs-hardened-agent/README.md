@@ -1,10 +1,12 @@
-# ⚔️ مثال تعليمي: وكيل مخترق (`Vibe`) مقابل وكيل محصّن (`Live`)
+# Vulnerable vs Hardened AI Agent Guard Demo
 
-هذا المثال مكتوب بلغة **Python القياسية فقط (Zero `pip install`)** لتجربة 3 ثغرات إنتاجية شهيرة عمليًا ومشاهدة كيف تمنعها الأنماط الهندسية الحتمية:
+A zero-dependency Python 3.10+ script comparing an insecure prototype backend (`VulnerableVibeBackend`) against a deterministic production backend (`HardenedLiveBackend`) across three high-frequency agent failure modes:
 
-1. **التلاعب بالتسعير عبر البرومبت (`price=0`):** الوكيل الضعيف يقبل السعر من الـ LLM، بينما الوكيل المحصّن يتجاهل أي سعر ممرر ويحيل الترقية لحالة **`PENDING_APPROVAL`** بسعر الخادم الثابت (`$500`).
-2. **الاسترداد المزدوج (`Double Refund`):** الوكيل الضعيف ينفّذ الاسترداد مرتين عند إعادة المحاولة؛ المحصّن يفرض **`idempotency_key` + `SHA-256 Request Fingerprint`**.
-3. **حلقة الأدوات اللانهائية (`Denial of Wallet`):** الوكيل المحصّن يطبّق **`AgentLoopGuard` (`max_steps=5` + `3-Strike` Circuit Breaker)** فيفصل الحلقة تلقائيًا!
+1. **Prompt-Supplied Pricing Bypass (`price=0`):** The vulnerable backend accepts a price parameter directly from the LLM; the hardened backend removes the `price` argument completely, enforces the server catalog price (`$500`), and queues `PENDING_APPROVAL` for out-of-band human sign-off.
+2. **Retry Double-Refund vs Atomic Idempotency:** Retrying the vulnerable refund tool drains funds twice; the hardened backend enforces `idempotency_key` replay, SHA-256 payload fingerprinting, and single-refund invariants.
+3. **Runaway Retry Loops (`Denial of Wallet`):** Demonstrates `AgentLoopGuard` enforcing hard `max_steps=5` and a 3-strike identical-tool circuit breaker.
+
+## Run
 
 ```bash
 python examples/vulnerable-vs-hardened-agent/idempotency_and_guard_demo.py
