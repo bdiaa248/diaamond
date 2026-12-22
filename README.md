@@ -2,11 +2,9 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
-    <img alt="Diaamond — Hardened AI Agent Engineering Toolkit" src="assets/logo-light.png" width="280">
+    <img alt="Diaamond — Hardened AI Agent Engineering Toolkit" src="assets/logo-light.png" width="340">
   </picture>
 </div>
-
-<br>
 
 ## What is Diaamond?
 
