@@ -1,14 +1,10 @@
-<!--
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/logo-light.svg" />
-    <img alt="[TOOLKIT_NAME]" src="./assets/logo-light.svg" width="320" />
-  </picture>
-</p>
--->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
+  <img alt="Diaamond — Hardened AI Agent Engineering Toolkit" src="assets/logo-light.svg" width="280">
+</picture>
 
-# [TOOLKIT_NAME]
+**Hardened AI Agent Engineering Toolkit**
 
 Production engineering templates, agent skills, launch-gate checklists, and reference implementations for shipping secure AI agents.
 
@@ -31,21 +27,28 @@ Production engineering templates, agent skills, launch-gate checklists, and refe
 
 ## Quickstart (60 Seconds)
 
-1. **Install an Agent Skill:** Copy any folder from `skills/` into `.claude/skills/` (Claude Code), `.cursor/rules/` (Cursor), or your coding agent's skills directory.
+1. **Clone Diaamond:**
 
 ```bash
-cp -r skills/sdd-spec-writer .claude/skills/
-cp -r skills/vibe-to-live-auditor .claude/skills/
+git clone https://github.com/bdiaa248/diaamond.git
+cd diaamond
 ```
 
-2. **Bootstrap Your Repository:** Copy the spec and agent constitution templates into your project root before writing application code.
+2. **Install an Agent Skill:** Copy any folder from `skills/` into `.claude/skills/` (Claude Code), `.cursor/rules/` (Cursor), or your coding agent's skills directory.
 
 ```bash
-cp templates/SPEC.md ./SPEC.md
-cp templates/AGENTS.md ./AGENTS.md
+cp -r skills/sdd-spec-writer /path/to/your-repo/.claude/skills/
+cp -r skills/vibe-to-live-auditor /path/to/your-repo/.claude/skills/
 ```
 
-3. **Run the Reference Examples (Python 3.10+):**
+3. **Bootstrap Your Repository:** Copy the spec and agent constitution templates into your project root before writing application code.
+
+```bash
+cp templates/SPEC.md /path/to/your-repo/SPEC.md
+cp templates/AGENTS.md /path/to/your-repo/AGENTS.md
+```
+
+4. **Run the Reference Examples (Python 3.10+):**
 
 ```bash
 # Run the minimal production-safe MCP server unit tests
@@ -64,7 +67,9 @@ python examples/vulnerable-vs-hardened-agent/idempotency_and_guard_demo.py
 ├── ATTRIBUTION.md
 ├── .gitignore
 ├── assets/
-│   └── README.md
+│   ├── icon.svg
+│   ├── logo-dark.svg
+│   └── logo-light.svg
 ├── skills/
 │   ├── sdd-spec-writer/
 │   │   └── SKILL.md
@@ -97,5 +102,5 @@ python examples/vulnerable-vs-hardened-agent/idempotency_and_guard_demo.py
 
 ---
 
-Maintained by [Abdelrahman Diaa](https://diaashousha.dev) ([`@DiaaShousha`](https://www.youtube.com/@DiaaShousha)). Open-source references and Google Cloud DevRel inspirations are credited in [`ATTRIBUTION.md`](./ATTRIBUTION.md) under the [Apache 2.0 License](./LICENSE).
+**Diaamond** is maintained by [Abdelrahman Diaa](https://diaashousha.dev) ([`@DiaaShousha`](https://www.youtube.com/@DiaaShousha)). Open-source references and Google Cloud DevRel inspirations are credited in [`ATTRIBUTION.md`](./ATTRIBUTION.md) under the [Apache 2.0 License](./LICENSE).
 Arabic video walkthroughs covering these patterns are available on YouTube ([`@DiaaShousha`](https://www.youtube.com/@DiaaShousha)) and at [diaashousha.dev/academy](https://diaashousha.dev/academy).

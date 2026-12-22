@@ -1,6 +1,6 @@
 # Attribution and Open-Source Acknowledgments
 
-This repository contains original engineering templates, agent skills, architecture guides, and educational code examples maintained by Abdelrahman Diaa (`@DiaaShousha`). Several production checklists and cloud-native reference patterns draw inspiration from open-source work published by Google Cloud Developer Relations and open industry standards bodies.
+**Diaamond** (`https://github.com/bdiaa248/diaamond`) contains original engineering templates, agent skills, architecture guides, and educational code examples maintained by Abdelrahman Diaa (`@DiaaShousha`). Several production checklists and cloud-native reference patterns draw inspiration from open-source work published by Google Cloud Developer Relations and open industry standards bodies.
 
 No proprietary or verbatim third-party code is copied without attribution. All primary references are listed below.
 
