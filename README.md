@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
-    <img alt="Diaamond — Hardened AI Agent Engineering Toolkit" src="assets/logo-light.png" width="340">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diaamond-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/diaamond-light.png">
+    <img alt="Diaamond — Hardened AI Agent Engineering Toolkit" src="assets/diaamond-light.png" width="300">
   </picture>
 </div>
 
@@ -70,8 +70,8 @@ python examples/vulnerable-vs-hardened-agent/idempotency_and_guard_demo.py
 ├── .gitignore
 ├── assets/
 │   ├── icon.png
-│   ├── logo-dark.png
-│   └── logo-light.png
+│   ├── diaamond-dark.png
+│   └── diaamond-light.png
 ├── skills/
 │   ├── sdd-spec-writer/
 │   │   └── SKILL.md
