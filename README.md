@@ -1,10 +1,14 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
-  <img alt="Diaamond — Hardened AI Agent Engineering Toolkit" src="assets/logo-light.svg" width="280">
-</picture>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+    <img alt="Diaamond — Hardened AI Agent Engineering Toolkit" src="assets/logo-light.png" width="280">
+  </picture>
+</div>
 
-**Hardened AI Agent Engineering Toolkit**
+<br>
+
+## What is Diaamond?
 
 Production engineering templates, agent skills, launch-gate checklists, and reference implementations for shipping secure AI agents.
 
@@ -67,9 +71,9 @@ python examples/vulnerable-vs-hardened-agent/idempotency_and_guard_demo.py
 ├── ATTRIBUTION.md
 ├── .gitignore
 ├── assets/
-│   ├── icon.svg
-│   ├── logo-dark.svg
-│   └── logo-light.svg
+│   ├── icon.png
+│   ├── logo-dark.png
+│   └── logo-light.png
 ├── skills/
 │   ├── sdd-spec-writer/
 │   │   └── SKILL.md
