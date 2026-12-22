@@ -71,7 +71,8 @@ python examples/vulnerable-vs-hardened-agent/idempotency_and_guard_demo.py
 ├── assets/
 │   ├── icon.png
 │   ├── diaamond-dark.png
-│   └── diaamond-light.png
+│   ├── diaamond-light.png
+│   └── social-preview.png
 ├── skills/
 │   ├── sdd-spec-writer/
 │   │   └── SKILL.md
